@@ -6,6 +6,7 @@
     import HTTP_Router_Interface
     import IETF_RFC_9110
     import Testing
+    import XML
 
     extension Allocations {
         @Test
@@ -31,6 +32,31 @@
                 do throws(HTTP.Router.Error) { try refusal.serialize(refused, into: &response) } catch {}
                 Benchmark.consume(response)
             }
+        }
+
+        @Test
+        func `Addresses of a region`() {
+            Self.record("Amazon.STS.origin(region:)", expected: 3) { Benchmark.consume(Amazon.STS.origin()) }
+            Self.record("Amazon.STS.dualStackOrigin(region:)", expected: 2) { Benchmark.consume(Amazon.STS.dualStackOrigin()) }
+            Self.record("Amazon.STS.fipsOrigin(region:)", expected: 3) { Benchmark.consume(Amazon.STS.fipsOrigin()) }
+            Self.record("Amazon.STS.fipsDualStackOrigin(region:)", expected: 3) { Benchmark.consume(Amazon.STS.fipsDualStackOrigin()) }
+        }
+
+        @Test
+        func `Coder of a value written as text`() {
+            Self.record("Amazon.STS.markup(of:)", expected: 4) {
+                Benchmark.consume(Amazon.STS.markup(of: Amazon.STS.PolicyDescriptorDottedForm.self))
+            }
+        }
+
+        @Test
+        func `Mirrors that hide a value`() {
+            let saml = Amazon.STS.AssumeRoleWithSAMLResponse()
+            let web = Amazon.STS.AssumeRoleWithWebIdentityResponse()
+            let token = Amazon.STS.GetWebIdentityTokenResponse()
+            Self.record("Amazon.STS.AssumeRoleWithSAMLResponse.customMirror", expected: 6) { Benchmark.consume(saml.customMirror) }
+            Self.record("Amazon.STS.AssumeRoleWithWebIdentityResponse.customMirror", expected: 6) { Benchmark.consume(web.customMirror) }
+            Self.record("Amazon.STS.GetWebIdentityTokenResponse.customMirror", expected: 5) { Benchmark.consume(token.customMirror) }
         }
     }
 #endif
