@@ -1,9 +1,11 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Amazon_STS_Types
     import Benchmark
+    import Coder
     import HTTP
     import HTTP_Router
     import HTTP_Router_Interface
+    import IETF_RFC_3339
     import IETF_RFC_9110
     import Testing
     import XML
@@ -47,6 +49,16 @@
             Self.record("Amazon.STS.markup(of:)", expected: 4) {
                 Benchmark.consume(Amazon.STS.markup(of: Amazon.STS.PolicyDescriptorDottedForm.self))
             }
+        }
+
+        @Test
+        func `Credentials`() {
+            let expiration = Coder.Text<IETF.RFC.`3339`.DateTime>(text: "2026-12-26T12:00:00Z")
+            let credentials = Amazon.STS.Credentials(accessKeyId: "id", secretAccessKey: "secret", sessionToken: "token", expiration: expiration)
+            Self.record("Amazon.STS.Credentials.init(accessKeyId:secretAccessKey:sessionToken:expiration:)", expected: 0) {
+                Benchmark.consume(Amazon.STS.Credentials(accessKeyId: "id", secretAccessKey: "secret", sessionToken: "token", expiration: expiration))
+            }
+            Self.record("Amazon.STS.Credentials.customMirror", expected: 5) { Benchmark.consume(credentials.customMirror) }
         }
 
         @Test
