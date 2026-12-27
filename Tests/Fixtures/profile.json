@@ -1,0 +1,6 @@
+{
+  "namespace": "Amazon.STS",
+  "module": "Amazon STS",
+  "operations": {"POST /?Action=AssumeRoleWithSAML&Version=2011-06-15": "assumeRoleWithSAML"},
+  "types": {"PolicyDescriptorType": "PolicyDescriptor"}
+}
