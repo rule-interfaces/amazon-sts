@@ -45,7 +45,7 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "Interface", condition: .when(traits: ["HTTPClient"]))]
         ),
-        .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["IETF_RFC_3339"]),
+        .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["IETF_RFC_3339", "XML"]),
         .package(url: "https://github.com/rule-codes/xml", branch: "main"),
         .package(url: "https://github.com/rule-codes/coder", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
@@ -59,6 +59,7 @@ let package = Package(
         .target(
             name: "Amazon STS Types",
             dependencies: [
+                .product(name: "Form XML", package: "form"),
                 .product(name: "Amazon", package: "amazon-publications"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),

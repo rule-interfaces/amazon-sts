@@ -1,5 +1,6 @@
 public import Coder
 import Form_IETF_RFC_3339
+import Form_XML
 public import IETF_RFC_3339
 public import XML
 
@@ -35,16 +36,16 @@ extension Amazon.STS.IssueWorkloadIdentityContextResponse {
                     providedContext: try XML.Member("ProvidedContext", Amazon.STS.ProvidedContext.markup).required(in: xml),
                     subject: try XML.Member("Subject", String.markup).required(in: xml),
                     audience: try XML.Member("Audience", String.markup).optional(in: xml),
-                    expiration: try XML.Member("Expiration", Amazon.STS.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml),
-                    sessionExpiration: try XML.Member("SessionExpiration", Amazon.STS.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml)
+                    expiration: try XML.Member("Expiration", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml),
+                    sessionExpiration: try XML.Member("SessionExpiration", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml)
                 )
             },
             write: { (value: Self, xml: inout XML) throws(XML.Error) in
                 try XML.Member("ProvidedContext", Amazon.STS.ProvidedContext.markup).write(value.providedContext, into: &xml)
                 try XML.Member("Subject", String.markup).write(value.subject, into: &xml)
                 try XML.Member("Audience", String.markup).write(value.audience, into: &xml)
-                try XML.Member("Expiration", Amazon.STS.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.expiration, into: &xml)
-                try XML.Member("SessionExpiration", Amazon.STS.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.sessionExpiration, into: &xml)
+                try XML.Member("Expiration", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.expiration, into: &xml)
+                try XML.Member("SessionExpiration", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.sessionExpiration, into: &xml)
             }
         )
     }

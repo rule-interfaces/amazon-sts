@@ -1,5 +1,6 @@
 public import Coder
 import Form_IETF_RFC_3339
+import Form_XML
 public import IETF_RFC_3339
 public import XML
 
@@ -34,16 +35,16 @@ extension Amazon.STS.GetCertificateResponse {
                 Self(
                     certificate: try XML.Member("Certificate", String.markup).optional(in: xml),
                     certificateChain: try XML.Member("CertificateChain", String.markup).optional(in: xml),
-                    notBefore: try XML.Member("NotBefore", Amazon.STS.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml),
-                    notAfter: try XML.Member("NotAfter", Amazon.STS.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml),
+                    notBefore: try XML.Member("NotBefore", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml),
+                    notAfter: try XML.Member("NotAfter", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml),
                     subject: try XML.Member("Subject", String.markup).optional(in: xml)
                 )
             },
             write: { (value: Self, xml: inout XML) throws(XML.Error) in
                 try XML.Member("Certificate", String.markup).write(value.certificate, into: &xml)
                 try XML.Member("CertificateChain", String.markup).write(value.certificateChain, into: &xml)
-                try XML.Member("NotBefore", Amazon.STS.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.notBefore, into: &xml)
-                try XML.Member("NotAfter", Amazon.STS.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.notAfter, into: &xml)
+                try XML.Member("NotBefore", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.notBefore, into: &xml)
+                try XML.Member("NotAfter", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.notAfter, into: &xml)
                 try XML.Member("Subject", String.markup).write(value.subject, into: &xml)
             }
         )

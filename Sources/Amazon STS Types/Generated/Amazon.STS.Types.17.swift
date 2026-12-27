@@ -1,5 +1,6 @@
 public import Coder
 import Form_IETF_RFC_3339
+import Form_XML
 public import IETF_RFC_3339
 public import XML
 
@@ -21,12 +22,12 @@ extension Amazon.STS.GetWebIdentityTokenResponse {
             read: { (xml: XML) throws(XML.Error) in
                 Self(
                     webIdentityToken: try XML.Member("WebIdentityToken", String.markup).optional(in: xml),
-                    expiration: try XML.Member("Expiration", Amazon.STS.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml)
+                    expiration: try XML.Member("Expiration", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).optional(in: xml)
                 )
             },
             write: { (value: Self, xml: inout XML) throws(XML.Error) in
                 try XML.Member("WebIdentityToken", String.markup).write(value.webIdentityToken, into: &xml)
-                try XML.Member("Expiration", Amazon.STS.markup(of: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.expiration, into: &xml)
+                try XML.Member("Expiration", XML.Coder(form: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>.self)).write(value.expiration, into: &xml)
             }
         )
     }
