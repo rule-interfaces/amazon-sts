@@ -1,10 +1,12 @@
 # amazon-sts
 
-An unofficial interface for the Amazon API. Not affiliated with Amazon.
+An unofficial interface for the Amazon API. Not affiliated with or endorsed by Amazon.
 
 Amazon's Security Token Service (STS) as a typed Swift interface.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Class: composition.
+
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -12,6 +14,32 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Amazon STS", package: "amazon-sts")`
 - `.product(name: "Amazon STS HTTP Client", package: "amazon-sts")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 - `.product(name: "Amazon STS Test Support", package: "amazon-sts")`
+
+Module `Async` here has the same name as the one of vapor/core; to use both, write:
+
+`.product(name: "Async", package: "core", moduleAliases: ["Async": "VaporAsync"])`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
+
+Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
+
+`.product(name: "Path", package: "path.swift", moduleAliases: ["Path": "MXPath"])`
+
+Module `Path` here has the same name as the one of mxcl/swift-sh, and no alias is known to build both into one app.
+
+Module `Storage` here has the same name as the one of supabase/supabase-swift; to use both, write:
+
+`.product(name: "Storage", package: "supabase-swift", moduleAliases: ["Storage": "SupabaseStorage"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
+
+Module `XML` here has the same name as the one of apple/swift-mmio, and no alias is known to build both into one app.
 
 ## Products
 
@@ -31,6 +59,81 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - tvOS 27
 - watchOS 27
 - visionOS 27
+
+## Interface
+
+### Amazon_STS
+
+- `Amazon.STS.API` (typealias)
+- `Amazon.STS.Path` (struct)
+- `AmazonSTSContracts` (enum)
+- `AmazonSTSContracts.API` (struct)
+- `AmazonSTSContracts.API.Interface` (protocol)
+- `AmazonSTSContracts.API.Request` (enum)
+- `AmazonSTSContracts.API.Request.AssumeRole` (struct)
+- `AmazonSTSContracts.API.Request.AssumeRoleWithSAML` (struct)
+- `AmazonSTSContracts.API.Request.AssumeRoleWithWebIdentity` (struct)
+- `AmazonSTSContracts.API.Request.AssumeRoot` (struct)
+- `AmazonSTSContracts.API.Request.DecodeAuthorizationMessage` (struct)
+- `AmazonSTSContracts.API.Request.GetAccessKeyInfo` (struct)
+- `AmazonSTSContracts.API.Request.GetCallerIdentity` (struct)
+- `AmazonSTSContracts.API.Request.GetCertificate` (struct)
+- `AmazonSTSContracts.API.Request.GetDelegatedAccessToken` (struct)
+- `AmazonSTSContracts.API.Request.GetFederationToken` (struct)
+- `AmazonSTSContracts.API.Request.GetScopedCredentials` (struct)
+- `AmazonSTSContracts.API.Request.GetSessionToken` (struct)
+- `AmazonSTSContracts.API.Request.GetTrustBundles` (struct)
+- `AmazonSTSContracts.API.Request.GetWebIdentityToken` (struct)
+- `AmazonSTSContracts.API.Request.GetWebIdentityToken.SubjectMode` (enum)
+- `AmazonSTSContracts.API.Request.GetWebIdentityToken.TokenType` (enum)
+- `AmazonSTSContracts.API.Request.IssueWorkloadIdentityContext` (struct)
+
+### Amazon_STS_Test_Support
+
+- `AmazonSTSContracts.API.Laws` (enum)
+
+### Amazon_STS_Types
+
+- `Amazon.STS` (enum)
+- `Amazon.STS.AssumeRoleResponse` (struct)
+- `Amazon.STS.AssumeRoleWithSAMLResponse` (struct)
+- `Amazon.STS.AssumeRoleWithWebIdentityResponse` (struct)
+- `Amazon.STS.AssumeRootResponse` (struct)
+- `Amazon.STS.AssumedRoleUser` (struct)
+- `Amazon.STS.Choices` (struct)
+- `Amazon.STS.Choices.Buffer` (typealias)
+- `Amazon.STS.Choices.Failure` (typealias)
+- `Amazon.STS.Choices.Input` (typealias)
+- `Amazon.STS.Credentials` (struct)
+- `Amazon.STS.DecodeAuthorizationMessageResponse` (struct)
+- `Amazon.STS.Failure` (enum)
+- `Amazon.STS.Failure.Reason` (struct)
+- `Amazon.STS.Failure.Refusal` (struct)
+- `Amazon.STS.Failure.Refusal.Body` (typealias)
+- `Amazon.STS.Failure.Refusal.Buffer` (typealias)
+- `Amazon.STS.Failure.Refusal.Failure` (typealias)
+- `Amazon.STS.Failure.Refusal.Input` (typealias)
+- `Amazon.STS.Failure.Refusal.Output` (typealias)
+- `Amazon.STS.FederatedUser` (struct)
+- `Amazon.STS.GetAccessKeyInfoResponse` (struct)
+- `Amazon.STS.GetCallerIdentityResponse` (struct)
+- `Amazon.STS.GetCertificateResponse` (struct)
+- `Amazon.STS.GetDelegatedAccessTokenResponse` (struct)
+- `Amazon.STS.GetFederationTokenResponse` (struct)
+- `Amazon.STS.GetScopedCredentialsResponse` (struct)
+- `Amazon.STS.GetSessionTokenResponse` (struct)
+- `Amazon.STS.GetTrustBundlesResponse` (struct)
+- `Amazon.STS.GetWebIdentityTokenResponse` (struct)
+- `Amazon.STS.IssueWorkloadIdentityContextResponse` (struct)
+- `Amazon.STS.OriginIdentity` (struct)
+- `Amazon.STS.PolicyDescriptorDottedForm` (struct)
+- `Amazon.STS.ProvidedContext` (struct)
+- `Amazon.STS.ProvidedContextDottedForm` (struct)
+- `Amazon.STS.ScopedSession` (struct)
+- `Amazon.STS.TagDottedForm` (struct)
+- `Amazon.STS.TransactionContext` (struct)
+- `Amazon.STS.TrustBundleEntry` (struct)
+- `Amazon.STS.TrustedIdentityPropagationContext` (struct)
 
 ## Operations
 
