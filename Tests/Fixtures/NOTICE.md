@@ -8,6 +8,8 @@ is in `NOTICE`. Both are unchanged from that commit.
 
 The model was not changed: it is byte-identical to the one at that commit.
 
+Since then the weekly update (`.github/workflows/update.yml`) copies the files again, from the addresses in `source.json`, so the commit and dates above are those of the first copy, and the history of each file says when its present copy was made.
+
 `openapi.json` in this folder is a changed form of the model. [rule-codes/amazon-smithy](https://github.com/rule-codes/amazon-smithy)
 writes it: the same operations, shapes and documentation as an OpenAPI description. `record.json` holds the names the
 generator gave. The generated code in `Sources` is made from that description.
