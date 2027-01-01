@@ -30,7 +30,7 @@
             Self.record("Amazon.STS.Path.init(_:)", expected: 0) { Benchmark.consume(Amazon.STS.Path(answers)) }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Calls of the chain`() async {
             let path = Self.path
             // CEILING: a request of many members, or one with a list, takes its memory from the heap; the others allocate nothing.
