@@ -41,6 +41,14 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 Module `XML` here has the same name as the one of apple/swift-mmio, and no alias is known to build both into one app.
 
+## Start
+
+`swift run --traits Generator "Amazon STS Generator" generate` writes the description and the code again, and `coverage` in the place of `generate` lists what is missing.
+
+`Amazon.STS.client(credential:region:now:over:)` signs each call. `assumeRoleWithSAML` and `assumeRoleWithWebIdentity` need no credential, so `Amazon.STS.client(region:over:)` signs nothing.
+
+A type that holds a secret access key, a token or an assertion that Amazon's model calls sensitive prints `hidden` in its place, and a failure holds no part of a reply it could not read. The model does not call `sessionToken` and `tokenCode` sensitive, so these two print. A value itself, once taken out, prints as any text: do not log it.
+
 ## Products
 
 - `Amazon STS` (library)
@@ -169,9 +177,3 @@ Module `XML` here has the same name as the one of apple/swift-mmio, and no alias
 ## Notice
 
 `Tests/Fixtures/smithy.json` is Amazon's own model of the service, 15 operations, copied unchanged from [aws/api-models-aws](https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/sts/service/2011-06-15/sts-2011-06-15.json). It keeps its own licence, the Apache License 2.0 in `Tests/Fixtures/LICENSE`, with Amazon's notice in `Tests/Fixtures/NOTICE`; so does `Tests/Fixtures/openapi.json`, which [amazon-smithy](https://github.com/rule-codes/amazon-smithy) makes from it. The licences of this package cover only what we add. This package is independent of Amazon, which neither makes nor endorses it.
-
-`swift run --traits Generator "Amazon STS Generator" generate` writes the description and the code again, and `coverage` in the place of `generate` lists what is missing.
-
-`Amazon.STS.client(credential:region:now:over:)` signs each call. `assumeRoleWithSAML` and `assumeRoleWithWebIdentity` need no credential, so `Amazon.STS.client(region:over:)` signs nothing.
-
-A type that holds a secret access key, a token or an assertion that Amazon's model calls sensitive prints `hidden` in its place, and a failure holds no part of a reply it could not read. The model does not call `sessionToken` and `tokenCode` sensitive, so these two print. A value itself, once taken out, prints as any text: do not log it.
